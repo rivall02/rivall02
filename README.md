@@ -38,7 +38,7 @@
 </div>
 
 <div align="center">
-  <img src="https://streak-stats.demolab.com?user=rivall02&theme=tokyonight&hide_border=true" />
+  <img src="./profile/streak.svg" alt="GitHub contribution streak" />
 </div>
 
 ## 🏆 Trophy
