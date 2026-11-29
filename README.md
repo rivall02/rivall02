@@ -9,7 +9,7 @@
 <!-- ========== BADGE ========== -->
 <div align="center">
   <img src="https://komarev.com/ghpvc/?username=rivall02&label=Profile%20views&color=7b2ff7&style=flat" />
-  <img src="https://img.shields.io/github/followers/rivall02?label=Followers&style=social" />
+  <img src="./profile/followers.svg" alt="GitHub followers" />
 </div>
 
 ---
@@ -33,8 +33,8 @@
 ## 📊 GitHub Stats
 
 <div align="center">
-  <img height="170" src="https://github-readme-stats.vercel.app/api?username=rivall02&show_icons=true&theme=tokyonight&hide_border=true&count_private=true" />
-  <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=rivall02&layout=compact&theme=tokyonight&hide_border=true" />
+  <img height="170" src="./profile/stats.svg" alt="GitHub stats" />
+  <img height="170" src="./profile/languages.svg" alt="Most used languages" />
 </div>
 
 <div align="center">
@@ -44,13 +44,13 @@
 ## 🏆 Trophy
 
 <div align="center">
-  <img src="https://github-profile-trophy.vercel.app/?username=rivall02&theme=onedark&no-frame=true&row=1&column=7" />
+  <img src="./profile/trophies.svg" alt="GitHub trophies" />
 </div>
 
 ## 📈 Aktivitas Kontribusi
 
 <div align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=rivall02&theme=tokyo-night&hide_border=true" width="100%" />
+  <img src="./profile/activity.svg" alt="GitHub contribution activity" width="100%" />
 </div>
 
 ## 🐍 Snake (animasi kontribusi)

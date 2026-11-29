@@ -2,13 +2,16 @@ name: Generate Snake Animation
 
 on:
   schedule:
-    - cron: "0 */12 * * *"
+    - cron: "13,43 * * * *"
   workflow_dispatch:
   push:
     branches: [main]
 
 permissions:
   contents: write
+
+concurrency:
+  group: profile-snake
 
 jobs:
   generate:
