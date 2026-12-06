@@ -8,18 +8,7 @@ from xml.etree import ElementTree
 def main():
     owner = os.environ["REPO_OWNER"]
     run_version = f"{os.environ['GITHUB_RUN_ID']}-{os.environ['GITHUB_RUN_ATTEMPT']}"
-    stats_options = {"username": owner, "theme": "tokyonight", "hide_border": "true"}
     cards = {
-        "stats": (
-            "https://github-readme-stats.vercel.app/api",
-            {**stats_options, "show_icons": "true"},
-            "total stars earned",
-        ),
-        "languages": (
-            "https://github-readme-stats.vercel.app/api/top-langs/",
-            {**stats_options, "layout": "compact"},
-            "most used languages",
-        ),
         "streak": (
             "https://streak-stats.demolab.com/",
             {"user": owner, "theme": "tokyonight", "hide_border": "true"},

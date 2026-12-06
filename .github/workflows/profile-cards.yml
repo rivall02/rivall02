@@ -11,26 +11,77 @@ on:
       - '.github/scripts/refresh-profile-cards.py'
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: profile-cards
 
 jobs:
-  update:
+  generate:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
+    outputs:
+      incomplete: ${{ steps.stats.outcome == 'failure' || steps.languages.outcome == 'failure' || steps.refresh.outcome == 'failure' }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           ref: main
+          persist-credentials: false
 
-      - name: Refresh the profile cards
+      - name: Generate GitHub Stats from the GitHub API
+        id: stats
+        continue-on-error: true
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
+        with:
+          card: stats
+          options: username=${{ github.repository_owner }}&show_icons=true&theme=tokyonight&hide_border=true
+          path: profile/stats.svg
+          core_version: '2.3.1'
+          fail_on_error: 'true'
+
+      - name: Generate Most Used Languages from the GitHub API
+        id: languages
+        continue-on-error: true
+        uses: stats-organization/github-readme-stats-action@e867442cca6115477f84d4b8c37dc6f340df6dbe # v2.1.1
+        with:
+          card: top-langs
+          options: username=${{ github.repository_owner }}&layout=compact&theme=tokyonight&hide_border=true
+          path: profile/languages.svg
+          core_version: '2.3.1'
+          fail_on_error: 'true'
+
+      - name: Refresh streak, trophies, activity and followers
         id: refresh
         continue-on-error: true
         env:
           REPO_OWNER: ${{ github.repository_owner }}
         run: python3 .github/scripts/refresh-profile-cards.py
+
+      - name: Upload profile cards
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: profile-cards
+          path: profile/*.svg
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 1
+
+  publish:
+    needs: generate
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: main
+
+      - name: Download profile cards
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: profile-cards
+          path: profile
 
       - name: Publish refreshed cards
         run: |
@@ -45,5 +96,5 @@ jobs:
           git push origin HEAD:main
 
       - name: Report any cards that could not be refreshed
-        if: ${{ steps.refresh.outcome == 'failure' }}
+        if: ${{ needs.generate.outputs.incomplete == 'true' }}
         run: exit 1
