@@ -10,6 +10,7 @@ on:
       - '.github/workflows/profile-cards.yml'
       - '.github/scripts/refresh-profile-cards.py'
       - '.github/scripts/refresh-streak.py'
+      - '.github/scripts/version-streak.py'
 
 permissions:
   contents: read
@@ -93,8 +94,9 @@ jobs:
 
       - name: Publish refreshed cards
         run: |
-          git add -- profile/
-          if git diff --cached --quiet -- profile/; then
+          python3 .github/scripts/version-streak.py
+          git add -- profile/ README.md
+          if git diff --cached --quiet -- profile/ README.md; then
             exit 0
           fi
           git config user.name 'github-actions[bot]'
