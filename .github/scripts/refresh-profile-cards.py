@@ -9,11 +9,6 @@ def main():
     owner = os.environ["REPO_OWNER"]
     run_version = f"{os.environ['GITHUB_RUN_ID']}-{os.environ['GITHUB_RUN_ATTEMPT']}"
     cards = {
-        "streak": (
-            "https://streak-stats.demolab.com/",
-            {"user": owner, "theme": "tokyonight", "hide_border": "true"},
-            "current streak",
-        ),
         "trophies": (
             "https://github-trophies.devomb.com/",
             {"username": owner, "theme": "onedark", "no-frame": "true", "row": 1, "column": 7},

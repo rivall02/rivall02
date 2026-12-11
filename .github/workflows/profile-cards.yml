@@ -9,6 +9,7 @@ on:
     paths:
       - '.github/workflows/profile-cards.yml'
       - '.github/scripts/refresh-profile-cards.py'
+      - '.github/scripts/refresh-streak.py'
 
 permissions:
   contents: read
@@ -21,7 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     outputs:
-      incomplete: ${{ steps.stats.outcome == 'failure' || steps.languages.outcome == 'failure' || steps.refresh.outcome == 'failure' }}
+      incomplete: ${{ steps.stats.outcome == 'failure' || steps.languages.outcome == 'failure' || steps.streak.outcome == 'failure' || steps.refresh.outcome == 'failure' }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -50,7 +51,14 @@ jobs:
           core_version: '2.3.1'
           fail_on_error: 'true'
 
-      - name: Refresh streak, trophies, activity and followers
+      - name: Calculate streak from the public GitHub calendar
+        id: streak
+        continue-on-error: true
+        env:
+          REPO_OWNER: ${{ github.repository_owner }}
+        run: python3 .github/scripts/refresh-streak.py
+
+      - name: Refresh trophies, activity and followers
         id: refresh
         continue-on-error: true
         env:
