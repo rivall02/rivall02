@@ -10,7 +10,7 @@ from xml.etree import ElementTree
 
 
 DAY = timedelta(days=1)
-PROFILE_TIMEZONE = timezone(timedelta(hours=8), "Asia/Singapore")
+PROFILE_TIMEZONE = timezone(timedelta(hours=8), "WITA")
 
 
 class ContributionCalendar(HTMLParser):
