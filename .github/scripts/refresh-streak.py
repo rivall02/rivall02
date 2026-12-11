@@ -10,6 +10,7 @@ from xml.etree import ElementTree
 
 
 DAY = timedelta(days=1)
+PROFILE_TIMEZONE = timezone(timedelta(hours=8), "Asia/Singapore")
 
 
 class ContributionCalendar(HTMLParser):
@@ -86,7 +87,7 @@ def streak_range(streak, today):
 
 def main():
     owner = quote(os.environ["REPO_OWNER"], safe="")
-    today = datetime.now(timezone.utc).date()
+    today = datetime.now(PROFILE_TIMEZONE).date()
     account = json.loads(fetch(f"https://api.github.com/users/{owner}"))
     created = date.fromisoformat(account["created_at"][:10])
     counts = {}
@@ -119,7 +120,7 @@ def main():
             raise ValueError(f"Expected one SVG field for {field}")
     ElementTree.fromstring(svg)
     card.write_text(svg, encoding="utf-8", newline="\n")
-    print(f"Gregorian UTC calendar through {today}: {current[0]} current, {longest[0]} longest")
+    print(f"GitHub calendar through {today} ({PROFILE_TIMEZONE}): {current[0]} current, {longest[0]} longest")
 
 
 if __name__ == "__main__":
