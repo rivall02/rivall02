@@ -38,7 +38,7 @@
 </div>
 
 <div align="center">
-  <img src="./profile/streak-b91ccc8a56a4cd3b.svg" alt="GitHub contribution streak" />
+  <img src="./profile/streak-55bd637e5ece80ac.svg" alt="GitHub contribution streak" />
 </div>
 
 ## 🏆 Trophy
